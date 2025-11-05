@@ -4,27 +4,26 @@ const name = ref("");
 
 const participants = ref ([]);
 
+
 const addParticipant = () => {
-if (name.value.trim() !== "") {
-  participants.value.push(name.value)
-  name.value = "";
-}
+   if (name.value.trim() !== "") {
+    participants.value.push(name.value);
+    name.value = "";
+   }
 };
 </script>
 
 <template>
   <div class="assignment-container">
     <h2>รายชื่อผู้เข้าร่วมกิจกรรม</h2>
-    <input v-model="name" placeholder="กรอกชื่อผู้เจ้าร่วม">
-    <input placeholder="กรอกชื่อผู้เข้าร่วม" />
-    <button @click="addParticipant">เพื่มชื่อ</button>
-    <button>เพิ่มชื่อ</button>
+    <input v-model="name" placeholder="กรอกชื่อผู้เข้าร่วม" />
+    <button @click="addParticipant">เพิ่มชื่อ</button>
 
     <div class="participant-list">
       <p v-if="participants.length === 0">ยังไม่มีผู้เข้าร่วม</p>
       <ul v-else>
-          <li v-for="(participant, index) in participant" :key="index"> 
-            {{ participant }}
+        <li v-for="(participant ,index) in participants" :key="index">
+          {{ participant }}
         </li>
       </ul>
     </div>
